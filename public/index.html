@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AutoHaul Pro — Instant Vehicle Shipping Quotes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#09142a;
+  --navy2:#13233f;
+  --rust:#c94a1a;
+  --rust2:#e05c28;
+  --rust-light:#fdf0ea;
+  --cream:#faf8f4;
+  --white:#ffffff;
+  --border:#e8e3db;
+  --border2:rgba(9,20,42,0.12);
+  --text:#09142a;
+  --muted:#6b7280;
+  --muted2:#9ca3af;
+  --success:#146b3e;
+  --success-bg:#ebf7f2;
+  --warning:#92400e;
+  --warning-bg:#fef3c7;
+  --shadow:0 2px 16px rgba(9,20,42,0.08);
+  --shadow2:0 8px 40px rgba(9,20,42,0.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{background:var(--navy);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;letter-spacing:-0.5px}
+.logo span{color:#e8825a}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.65);font-size:13px;font-weight:400;text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--rust);color:#fff!important;padding:8px 18px;border-radius:8px;font-weight:500!important;font-size:13px!important;transition:background 0.2s!important}
+.nav-cta:hover{background:var(--rust2)!important}
+.nav-badge{background:rgba(232,130,90,0.15);color:#e8825a;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;letter-spacing:0.4px;border:1px solid rgba(232,130,90,0.25)}
+
+/* HERO */
+.hero{background:var(--navy);padding:80px 2rem 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(201,74,26,0.18),transparent);pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,130,90,0.12);border:1px solid rgba(232,130,90,0.2);color:#e8825a;font-size:12px;font-weight:500;padding:6px 16px;border-radius:20px;margin-bottom:24px;letter-spacing:0.5px}
+.hero-eyebrow::before{content:'';width:6px;height:6px;background:#e8825a;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(36px,5vw,64px);color:#fff;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px;max-width:700px;margin-left:auto;margin-right:auto}
+.hero h1 em{color:#e8825a;font-style:normal}
+.hero-sub{color:rgba(255,255,255,0.55);font-size:16px;max-width:480px;margin:0 auto 48px;line-height:1.7;font-weight:300}
+.hero-stats{display:flex;justify-content:center;gap:48px;padding:32px 0;border-top:1px solid rgba(255,255,255,0.08);margin-top:0}
+.stat{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-weight:700;font-size:28px;color:#fff}
+.stat-label{font-size:12px;color:rgba(255,255,255,0.4);margin-top:2px;letter-spacing:0.3px}
+.hero-wave{display:block;width:100%;margin-bottom:-2px}
+
+/* TRUST BAR */
+.trust-bar{background:var(--white);border-bottom:1px solid var(--border);padding:14px 2rem;display:flex;justify-content:center;align-items:center;gap:36px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:400}
+.trust-icon{width:18px;height:18px;flex-shrink:0}
+
+/* MAIN LAYOUT */
+.main{max-width:1100px;margin:0 auto;padding:60px 2rem;display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
+@media(max-width:880px){.main{grid-template-columns:1fr}.sidebar{order:-1}}
+
+/* FORM CARD */
+.card{background:var(--white);border-radius:16px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--shadow)}
+.card-header{background:var(--navy2);padding:1.25rem 1.75rem;display:flex;align-items:center;gap:12px}
+.card-header-icon{width:36px;height:36px;background:rgba(201,74,26,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.card-header-text{font-family:'Syne',sans-serif;font-weight:600;font-size:15px;color:#fff}
+.card-header-sub{font-size:12px;color:rgba(255,255,255,0.45);margin-top:1px}
+.card-body{padding:1.75rem}
+
+/* STEPS */
+.steps{display:flex;gap:0;margin-bottom:2rem;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.step-tab{flex:1;padding:10px 8px;text-align:center;font-size:11px;font-weight:600;font-family:'Syne',sans-serif;background:var(--cream);color:var(--muted2);cursor:pointer;border-right:1px solid var(--border);transition:all 0.2s;letter-spacing:0.4px;user-select:none;position:relative}
+.step-tab:last-child{border-right:none}
+.step-tab.active{background:var(--navy);color:#fff}
+.step-tab.done{background:var(--rust-light);color:var(--rust)}
+.step-tab.done::after{content:'✓';position:absolute;top:4px;right:6px;font-size:9px}
+
+/* FORM FIELDS */
+.field-section{margin-bottom:1.5rem}
+.section-label{font-family:'Syne',sans-serif;font-weight:600;font-size:13px;color:var(--navy);letter-spacing:0.3px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-label::before{content:'';width:3px;height:14px;background:var(--rust);border-radius:2px;display:inline-block}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-grid.cols3{grid-template-columns:1fr 1fr 1fr}
+.field-grid.full{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:5px}
+label.lbl{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0.4px;text-transform:uppercase}
+input[type=text],input[type=email],input[type=tel],select,textarea{
+  height:42px;border:1px solid var(--border);border-radius:8px;padding:0 12px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--white);
+  outline:none;transition:border-color 0.2s,box-shadow 0.2s;-webkit-appearance:none;appearance:none;width:100%
+}
+textarea{height:auto;padding:10px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--rust2);box-shadow:0 0 0 3px rgba(201,74,26,0.08)}
+input::placeholder,textarea::placeholder{color:var(--muted2)}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer
+}
+
+/* TOGGLES */
+.toggle-list{display:flex;flex-direction:column;gap:8px}
+.toggle-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--cream);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:all 0.15s;user-select:none}
+.toggle-item:hover{border-color:#c9b8a8}
+.toggle-item.on{border-color:#e8825a;background:var(--rust-light)}
+.toggle-left{display:flex;align-items:center;gap:12px}
+.toggle-icon{width:32px;height:32px;background:var(--white);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1px solid var(--border);flex-shrink:0}
+.toggle-item.on .toggle-icon{background:var(--rust-light);border-color:#e8825a}
+.toggle-name{font-size:13px;font-weight:500;color:var(--text)}
+.toggle-desc{font-size:11px;color:var(--muted);margin-top:2px}
+.toggle-price{font-size:12px;font-weight:600;color:var(--rust);margin-right:12px;white-space:nowrap}
+.switch{width:40px;height:22px;background:#d1d5db;border-radius:22px;position:relative;transition:background 0.2s;flex-shrink:0}
+.switch.on{background:var(--rust)}
+.switch::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.switch.on::after{left:21px}
+
+/* DISCOUNT CHIPS */
+.disc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.disc-chip{padding:10px 8px;background:var(--cream);border:1px solid var(--border);border-radius:10px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;text-align:center;transition:all 0.15s;user-select:none;line-height:1.4}
+.disc-chip .disc-emoji{display:block;font-size:18px;margin-bottom:3px}
+.disc-chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* DIVIDER */
+hr.div{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
+
+/* BUTTONS */
+.btn-row{display:flex;gap:10px;margin-top:1.25rem}
+.btn{height:46px;border-radius:10px;font-family:'Syne',sans-serif;font-weight:600;font-size:13px;cursor:pointer;border:none;letter-spacing:0.3px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--rust);color:#fff;flex:1}
+.btn-primary:hover{background:var(--rust2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(201,74,26,0.3)}
+.btn-secondary{background:var(--white);color:var(--navy);border:1px solid var(--border);flex:1}
+.btn-secondary:hover{background:var(--cream);border-color:#c9b8a8}
+.btn-navy{background:var(--navy);color:#fff;flex:1}
+.btn-navy:hover{background:var(--navy2)}
+.btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+
+/* QUOTE BOX */
+.quote-box{background:var(--navy);border-radius:14px;padding:1.5rem;margin-top:1.25rem;animation:slideUp 0.3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.qb-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0}
+.qb-label{font-size:13px;color:rgba(255,255,255,0.55)}
+.qb-val{font-size:13px;color:#fff;font-weight:500}
+.qb-val.green{color:#6dd49a}
+.qb-val.orange{color:#f4a361}
+.qb-divider{border:none;border-top:1px solid rgba(255,255,255,0.1);margin:10px 0}
+.qb-total-row{display:flex;justify-content:space-between;align-items:flex-end}
+.qb-total-label{font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:rgba(255,255,255,0.7)}
+.qb-total-price{font-family:'Syne',sans-serif;font-weight:800;font-size:36px;color:#fff;line-height:1}
+.qb-eta{font-size:11px;color:rgba(255,255,255,0.35);margin-top:4px}
+.savings-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(109,212,154,0.15);color:#6dd49a;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;border:1px solid rgba(109,212,154,0.2);margin-top:6px}
+.deposit-info{background:rgba(255,255,255,0.05);border-radius:8px;padding:10px 12px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dep-item{text-align:center}
+.dep-num{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:#fff}
+.dep-label{font-size:10px;color:rgba(255,255,255,0.35);margin-top:1px;letter-spacing:0.3px}
+.valid-tag{background:rgba(244,163,97,0.15);color:#f4a361;font-size:11px;padding:4px 10px;border-radius:20px;margin-top:12px;display:inline-block;border:1px solid rgba(244,163,97,0.2)}
+.quote-id{font-family:monospace;font-size:11px;color:rgba(255,255,255,0.3);margin-top:8px}
+
+/* CUSTOMER FORM */
+.cust-form{background:var(--cream);border-radius:12px;padding:1.25rem;margin-top:1rem;border:1px solid var(--border)}
+.cust-form-title{font-family:'Syne',sans-serif;font-weight:600;font-size:13px;color:var(--navy);margin-bottom:12px}
+
+/* CONFIRM */
+.confirm-card{background:var(--success-bg);border:1px solid rgba(20,107,62,0.15);border-radius:14px;padding:2rem;text-align:center;animation:slideUp 0.4s ease}
+.confirm-ring{width:64px;height:64px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px}
+.confirm-title{font-family:'Syne',sans-serif;font-weight:700;font-size:20px;color:var(--success);margin-bottom:6px}
+.confirm-sub{font-size:14px;color:var(--muted);margin-bottom:16px}
+.order-id-box{background:#fff;border:1px solid rgba(20,107,62,0.2);border-radius:8px;padding:10px 20px;display:inline-block;font-family:monospace;font-size:16px;font-weight:600;color:var(--success);letter-spacing:1px;margin-bottom:16px}
+.next-steps{text-align:left;background:#fff;border-radius:10px;padding:1rem;border:1px solid rgba(20,107,62,0.12)}
+.next-step{display:flex;align-items:flex-start;gap:10px;padding:6px 0;font-size:13px;color:var(--text)}
+.next-step-num{width:20px;height:20px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px}
+.pay-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;background:var(--success);color:#fff;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-weight:600;font-size:13px;cursor:pointer;margin-top:16px;transition:all 0.2s;text-decoration:none}
+.pay-btn:hover{opacity:0.9;transform:translateY(-1px)}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:16px}
+.info-card{background:var(--white);border-radius:14px;border:1px solid var(--border);padding:1.5rem;box-shadow:var(--shadow)}
+.info-card-title{font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:12px}
+.why-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.why-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.why-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.why-text{font-size:12px;color:var(--muted);line-height:1.5}
+.review-card{background:var(--navy2);border-radius:12px;padding:1.25rem}
+.review-stars{color:#f4a361;font-size:14px;margin-bottom:8px}
+.review-text{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;font-weight:300;margin-bottom:10px;font-style:italic}
+.review-author{font-size:12px;color:rgba(255,255,255,0.4);font-weight:500}
+.review-nav{display:flex;gap:6px;margin-top:12px}
+.review-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:background 0.2s}
+.review-dot.active{background:#e8825a}
+.mini-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini-stat{background:var(--cream);border-radius:10px;padding:12px;text-align:center;border:1px solid var(--border)}
+.mini-stat-num{font-family:'Syne',sans-serif;font-weight:700;font-size:20px;color:var(--navy)}
+.mini-stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--cream);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:500;color:var(--muted)}
+
+/* MANUAL FORM */
+.manual-section{margin-top:1.5rem}
+.manual-toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;padding:10px 0;border-top:1px solid var(--border);user-select:none}
+.manual-toggle:hover{color:var(--rust)}
+.manual-form{background:var(--cream);border-radius:12px;padding:1.25rem;border:1px solid var(--border);margin-top:10px;animation:slideUp 0.3s ease}
+.manual-title{font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:12px}
+.manual-confirm{background:var(--warning-bg);border:1px solid rgba(146,64,14,0.15);border-radius:10px;padding:1rem;text-align:center;animation:slideUp 0.3s ease}
+.manual-confirm-title{font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:var(--warning);margin-bottom:4px}
+.manual-confirm-sub{font-size:12px;color:var(--muted)}
+.manual-id{font-family:monospace;font-size:12px;color:var(--warning);background:#fff;padding:4px 10px;border-radius:6px;display:inline-block;margin-top:6px}
+
+/* FOOTER */
+footer{background:var(--navy);padding:48px 2rem 32px;margin-top:80px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#fff;margin-bottom:10px}
+.footer-logo span{color:#e8825a}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.6;font-weight:300}
+.footer-col-title{font-family:'Syne',sans-serif;font-weight:600;font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:12px}
+.footer-links{display:flex;flex-direction:column;gap:8px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.25)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:12px;color:rgba(255,255,255,0.25);text-decoration:none}
+
+/* LOADING SPINNER */
+.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.6s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* VIDEO POPUP */
+.video-overlay{display:none;position:fixed;inset:0;background:rgba(9,20,42,0.85);z-index:1000;align-items:center;justify-content:center}
+.video-overlay.show{display:flex}
+.video-modal{background:var(--white);border-radius:16px;overflow:hidden;max-width:640px;width:90%;box-shadow:var(--shadow2)}
+.video-header{background:var(--navy);padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.video-header-title{font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:#fff}
+.video-close{background:none;border:none;color:rgba(255,255,255,0.5);font-size:20px;cursor:pointer;line-height:1;padding:0}
+.video-close:hover{color:#fff}
+.video-placeholder{background:var(--navy2);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.video-play{width:64px;height:64px;background:var(--rust);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
+.video-play-label{color:rgba(255,255,255,0.5);font-size:13px}
+.video-footer{padding:16px 20px;display:flex;gap:10px}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .hero h1{font-size:32px}
+  .hero-stats{gap:24px}
+  .field-grid.cols3{grid-template-columns:1fr 1fr}
+  .disc-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+  nav .nav-links{display:none}
+}
+
+/* LOADER */
+.page-loader{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.5s}
+.page-loader.done{opacity:0;pointer-events:none}
+.loader-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:#fff}
+.loader-logo span{color:#e8825a}
+.loader-bar{width:120px;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;margin-top:20px;overflow:hidden}
+.loader-fill{width:0%;height:100%;background:var(--rust);border-radius:2px;animation:load 1.2s ease-out forwards}
+@keyframes load{to{width:100%}}
+</style>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+  <div style="text-align:center">
+    <div class="loader-logo">Auto<span>Haul</span> Pro</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">Auto<span>Haul</span> Pro</div>
+  <div class="nav-links">
+    <a href="#quote">Get Quote</a>
+    <a href="#how">How It Works</a>
+    <a href="#trust">Why Us</a>
+    <a href="#" class="nav-cta" onclick="showVideo()">Watch Demo</a>
+  </div>
+  <div class="nav-badge">LICENSED &amp; BONDED</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-eyebrow">Instant AI-Powered Pricing</div>
+  <h1>Ship Your Vehicle<br>With <em>Confidence</em></h1>
+  <p class="hero-sub">Get an accurate quote in 60 seconds. No hidden fees, no surprises. Trusted by 12,000+ customers nationwide.</p>
+  <div>
+    <a href="#quote" class="btn btn-primary" style="display:inline-flex;width:auto;padding:0 32px;height:50px;font-size:14px;border-radius:10px;text-decoration:none">Get Instant Quote →</a>
+    <button onclick="showVideo()" style="margin-left:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:0 24px;height:50px;border-radius:10px;font-family:'Syne',sans-serif;font-weight:500;font-size:14px;cursor:pointer;transition:all 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">▶ How It Works</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">12K+</div><div class="stat-label">Vehicles Shipped</div></div>
+    <div class="stat"><div class="stat-num">98.4%</div><div class="stat-label">On-Time Delivery</div></div>
+    <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Customer Rating</div></div>
+    <div class="stat"><div class="stat-num">48 States</div><div class="stat-label">Coverage</div></div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 40 L0 20 Q360 0 720 20 Q1080 40 1440 20 L1440 40 Z" fill="#faf8f4"/>
+  </svg>
+</section>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 18 18" fill="none"><path d="M9 1l2 5.5H17l-5 3.5 2 5.5L9 12l-5 3.5 2-5.5L1 6.5h6z" fill="#c94a1a" opacity="0.8"/></svg>
+    Fully Insured Transport
+  </div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="11" rx="2" stroke="#6b7280" stroke-width="1.2"/><path d="M6 4V3a3 3 0 016 0v1" stroke="#6b7280" stroke-width="1.2"/></svg>
+    256-bit Secure Payments
+  </div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#6b7280" stroke-width="1.2"/><path d="M9 5v4l3 2" stroke="#6b7280" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Real-Time Order Tracking
+  </div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 18 18" fill="none"><path d="M9 2C5 2 2 5 2 9s3 7 7 7 7-3 7-7-3-7-7-7zm-1 10L5 9l1.4-1.4L8 9.2l3.6-3.6L13 7l-5 5z" fill="#6b7280" opacity="0.7"/></svg>
+    No Hidden Fees — Ever
+  </div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 18 18" fill="none"><path d="M15 3H3C2 3 1 4 1 5v10l3-2h11c1 0 2-1 2-2V5c0-1-1-2-2-2z" stroke="#6b7280" stroke-width="1.2"/></svg>
+    24/7 Customer Support
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="main" id="quote">
+
+  <!-- QUOTE FORM -->
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 14l3-3h10V4H3v10z" stroke="#e8825a" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7" cy="16" r="1.2" fill="#e8825a"/><circle cx="13" cy="16" r="1.2" fill="#e8825a"/></svg>
+        </div>
+        <div>
+          <div class="card-header-text">Instant Quote Calculator</div>
+          <div class="card-header-sub">Powered by live market pricing</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <!-- Progress steps -->
+        <div class="steps">
+          <div class="step-tab done" id="st1">Route</div>
+          <div class="step-tab active" id="st2">Vehicle</div>
+          <div class="step-tab" id="st3">Options</div>
+          <div class="step-tab" id="st4">Quote</div>
+        </div>
+
+        <!-- Route -->
+        <div class="field-section">
+          <div class="section-label">Shipping Route</div>
+          <div class="field-grid">
+            <div class="field">
+              <label class="lbl">Origin ZIP Code</label>
+              <input type="text" id="zipFrom" value="90210" maxlength="5" placeholder="From ZIP" oninput="onRouteChange()"/>
+            </div>
+            <div class="field">
+              <label class="lbl">Destination ZIP Code</label>
+              <input type="text" id="zipTo" value="10001" maxlength="5" placeholder="To ZIP" oninput="onRouteChange()"/>
+            </div>
+          </div>
+          <div id="route-info" style="margin-top:8px;font-size:12px;color:var(--muted);background:var(--cream);border-radius:8px;padding:8px 12px;border:1px solid var(--border)">
+            📍 Estimated route: <strong>Los Angeles, CA → New York, NY</strong> · ~2,800 miles
+          </div>
+        </div>
+
+        <hr class="div"/>
+
+        <!-- Vehicle -->
+        <div class="field-section">
+          <div class="section-label">Vehicle Details</div>
+          <div class="field-grid cols3">
+            <div class="field">
+              <label class="lbl">Year</label>
+              <select id="vehYear">
+                <option>2025</option><option>2024</option><option selected>2023</option>
+                <option>2022</option><option>2021</option><option>2020</option>
+                <option>2019</option><option>2018</option><option>Pre-2018</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl">Make</label>
+              <select id="vehMake">
+                <option>BMW</option><option>Chevrolet</option><option>Dodge</option>
+                <option selected>Ford</option><option>Honda</option><option>Hyundai</option>
+                <option>Mercedes</option><option>Tesla</option><option>Toyota</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl">Model</label>
+              <input type="text" id="vehModel" value="F-150" placeholder="e.g. Civic"/>
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label class="lbl">Vehicle Type</label>
+            <select id="vehType" onchange="calcQuote()">
+              <option value="sedan">Sedan / Coupe</option>
+              <option value="suv">SUV / Crossover</option>
+              <option value="truck" selected>Pickup Truck (Standard Bed)</option>
+              <option value="van">Minivan / Full-Size Van</option>
+              <option value="sport">Sports Car / Low Profile</option>
+              <option value="luxury">Luxury / Exotic / High-Value</option>
+              <option value="motorcycle">Motorcycle</option>
+              <option value="rv">RV / Oversized Vehicle</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="div"/>
+
+        <!-- Options -->
+        <div class="field-section">
+          <div class="section-label">Shipping Options</div>
+          <div class="toggle-list">
+            <div class="toggle-item" onclick="toggleOption('nonRunning')" id="tog-nonRunning">
+              <div class="toggle-left">
+                <div class="toggle-icon">🔧</div>
+                <div>
+                  <div class="toggle-name">Non-Running Vehicle</div>
+                  <div class="toggle-desc">Requires winch loading equipment</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="toggle-price">+$175</div>
+                <div class="switch" id="sw-nonRunning"></div>
+              </div>
+            </div>
+            <div class="toggle-item" onclick="toggleOption('enclosed')" id="tog-enclosed">
+              <div class="toggle-left">
+                <div class="toggle-icon">🏠</div>
+                <div>
+                  <div class="toggle-name">Enclosed Transport</div>
+                  <div class="toggle-desc">Full weather &amp; road hazard protection</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="toggle-price">+$320</div>
+                <div class="switch" id="sw-enclosed"></div>
+              </div>
+            </div>
+            <div class="toggle-item" onclick="toggleOption('expedited')" id="tog-expedited">
+              <div class="toggle-left">
+                <div class="toggle-icon">⚡</div>
+                <div>
+                  <div class="toggle-name">Expedited Shipping</div>
+                  <div class="toggle-desc">Priority pickup within 48 hours</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="toggle-price">+$220</div>
+                <div class="switch" id="sw-expedited"></div>
+              </div>
+            </div>
+            <div class="toggle-item" onclick="toggleOption('topLoad')" id="tog-topLoad">
+              <div class="toggle-left">
+                <div class="toggle-icon">🔝</div>
+                <div>
+                  <div class="toggle-name">Top-Load Placement</div>
+                  <div class="toggle-desc">Prevents dripping from vehicles above</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="toggle-price">+$85</div>
+                <div class="switch" id="sw-topLoad"></div>
+              </div>
+            </div>
+            <div class="toggle-item" onclick="toggleOption('liftGate')" id="tog-liftGate">
+              <div class="toggle-left">
+                <div class="toggle-icon">↕️</div>
+                <div>
+                  <div class="toggle-name">Lift Gate Service</div>
+                  <div class="toggle-desc">For deliveries without a loading dock</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="toggle-price">+$120</div>
+                <div class="switch" id="sw-liftGate"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="div"/>
+
+        <!-- Discounts -->
+        <div class="field-section">
+          <div class="section-label">Discount Eligibility</div>
+          <div class="disc-grid">
+            <div class="disc-chip active" onclick="setDiscount('none',this)" data-disc="none">
+              <span class="disc-emoji">🚫</span>No Discount
+            </div>
+            <div class="disc-chip" onclick="setDiscount('military',this)" data-disc="military">
+              <span class="disc-emoji">🎖️</span>Military (7%)
+            </div>
+            <div class="disc-chip" onclick="setDiscount('senior',this)" data-disc="senior">
+              <span class="disc-emoji">👴</span>Senior 55+ (5%)
+            </div>
+            <div class="disc-chip" onclick="setDiscount('student',this)" data-disc="student">
+              <span class="disc-emoji">🎓</span>Student (5%)
+            </div>
+            <div class="disc-chip" onclick="setDiscount('firstresponder',this)" data-disc="firstresponder">
+              <span class="disc-emoji">🚒</span>First Responder (6%)
+            </div>
+            <div class="disc-chip" onclick="setDiscount('multicar',this)" data-disc="multicar">
+              <span class="disc-emoji">🚗</span>Multi-Car (10%)
+            </div>
+            <div class="disc-chip" onclick="setDiscount('returning',this)" data-disc="returning">
+              <span class="disc-emoji">🔄</span>Returning (8%)
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote Output -->
+        <div id="quoteOutput"></div>
+
+        <!-- Customer Info + Book -->
+        <div id="bookingSection" style="display:none" class="cust-form">
+          <div class="cust-form-title">Your Contact Information</div>
+          <div class="field-grid" style="margin-bottom:10px">
+            <div class="field">
+              <label class="lbl">Full Name</label>
+              <input type="text" id="custName" placeholder="Jane Smith"/>
+            </div>
+            <div class="field">
+              <label class="lbl">Phone Number</label>
+              <input type="tel" id="custPhone" placeholder="+1 (555) 000-0000"/>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:10px">
+            <label class="lbl">Email Address</label>
+            <input type="email" id="custEmail" placeholder="jane@example.com"/>
+          </div>
+          <div class="field" style="margin-bottom:12px">
+            <label class="lbl">Preferred Pickup Date</label>
+            <input type="text" id="pickupDate" placeholder="e.g. June 15, 2025"/>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="closeBooking()">← Back to Quote</button>
+            <button class="btn btn-primary" id="bookBtn" onclick="submitBooking()">
+              <div class="spin" id="bookSpin"></div>
+              <span id="bookBtnText">Confirm Booking →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirmation -->
+        <div id="confirmOutput"></div>
+
+        <!-- Action Buttons -->
+        <div id="actionBtns" class="btn-row" style="display:none">
+          <button class="btn btn-secondary" onclick="showManual()">Request Manual Review</button>
+          <button class="btn btn-primary" onclick="showBooking()">Book Now — Pay Deposit →</button>
+        </div>
+
+        <!-- Manual Request -->
+        <div class="manual-section" id="manualSection">
+          <div class="manual-toggle" onclick="toggleManual()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l2 5h5l-4 3 2 5-5-3-5 3 2-5L1 6h5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            Prefer a custom quote from our team? Request manual review
+            <span style="margin-left:auto" id="manualArrow">↓</span>
+          </div>
+          <div id="manualForm" style="display:none">
+            <div class="manual-form">
+              <div class="manual-title">Manual Quote Request</div>
+              <div class="field-grid" style="margin-bottom:10px">
+                <div class="field">
+                  <label class="lbl">Your Name</label>
+                  <input type="text" id="mName" placeholder="Full name"/>
+                </div>
+                <div class="field">
+                  <label class="lbl">Email</label>
+                  <input type="email" id="mEmail" placeholder="your@email.com"/>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:10px">
+                <label class="lbl">Phone (Optional)</label>
+                <input type="tel" id="mPhone" placeholder="+1 (555) 000-0000"/>
+              </div>
+              <div class="field" style="margin-bottom:12px">
+                <label class="lbl">Special Notes / Questions</label>
+                <textarea id="mNotes" rows="3" placeholder="Describe any special requirements, questions about pricing, vehicle condition details, etc."></textarea>
+              </div>
+              <button class="btn btn-navy" style="width:100%" onclick="submitManual()">
+                <div class="spin" id="mSpin"></div>
+                <span id="mBtnText">Submit for Review — Response Within 4hrs →</span>
+              </button>
+            </div>
+          </div>
+          <div id="manualConfirm" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="trust">
+
+    <!-- Why Choose Us -->
+    <div class="info-card">
+      <div class="info-card-title">Why AutoHaul Pro?</div>
+      <div class="why-item">
+        <div class="why-icon" style="background:#fdf0ea">🛡️</div>
+        <div>
+          <div class="why-title">Fully Insured Coverage</div>
+          <div class="why-text">Every vehicle covered up to $100,000. Zero deductible for verified damage claims.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon" style="background:#e8f5ee">📡</div>
+        <div>
+          <div class="why-title">Real-Time GPS Tracking</div>
+          <div class="why-text">Know exactly where your vehicle is 24/7 with SMS &amp; email updates.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon" style="background:#eff6ff">⚡</div>
+        <div>
+          <div class="why-title">No Upfront Full Payment</div>
+          <div class="why-text">Only 15% deposit to book. Balance due on delivery — only when you're satisfied.</div>
+        </div>
+      </div>
+      <div class="why-item" style="margin-bottom:0">
+        <div class="why-icon" style="background:#fef3c7">📞</div>
+        <div>
+          <div class="why-title">Dedicated Coordinator</div>
+          <div class="why-text">Personal point of contact from quote to delivery. Available 7 days a week.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="info-card">
+      <div class="info-card-title">By the Numbers</div>
+      <div class="mini-stat-grid">
+        <div class="mini-stat"><div class="mini-stat-num">12K+</div><div class="mini-stat-label">Cars Shipped</div></div>
+        <div class="mini-stat"><div class="mini-stat-num">98.4%</div><div class="mini-stat-label">On-Time Rate</div></div>
+        <div class="mini-stat"><div class="mini-stat-num">4.9★</div><div class="mini-stat-label">Avg Rating</div></div>
+        <div class="mini-stat"><div class="mini-stat-num">&lt;2hrs</div><div class="mini-stat-label">Quote Response</div></div>
+      </div>
+      <div class="badge-row">
+        <div class="badge">✓ FMCSA Licensed</div>
+        <div class="badge">✓ MC Bonded</div>
+        <div class="badge">✓ DOT Certified</div>
+        <div class="badge">✓ BBB A+</div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="info-card">
+      <div class="info-card-title">Customer Reviews</div>
+      <div id="reviewDisplay">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text" id="reviewText">"Shipped my BMW from California to Florida. The enclosed transport was worth every penny — car arrived flawless. Will never use anyone else."</div>
+        <div class="review-author" id="reviewAuthor">— Marcus T., Miami FL</div>
+      </div>
+      <div class="review-nav" id="reviewNav"></div>
+    </div>
+
+    <!-- Help CTA -->
+    <div class="info-card" style="background:var(--navy2);border-color:transparent">
+      <div style="font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:#fff;margin-bottom:8px">Questions? Talk to a Specialist</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:14px;line-height:1.5">Our shipping coordinators are available Mon–Sat 8am–8pm EST</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="tel:+18005550192" class="btn" style="background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.15);height:40px;font-size:13px;border-radius:8px;text-decoration:none">📞 1-800-555-0192</a>
+        <button class="btn" style="background:var(--rust);color:#fff;border:none;height:40px;font-size:13px;border-radius:8px" onclick="document.getElementById('mName').focus();toggleManual(true)">💬 Request Callback</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- How It Works -->
+<section id="how" style="background:var(--white);padding:80px 2rem;border-top:1px solid var(--border)">
+  <div style="max-width:900px;margin:0 auto;text-align:center">
+    <div style="font-size:12px;font-weight:600;color:var(--rust);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Simple Process</div>
+    <h2 style="font-family:'Syne',sans-serif;font-weight:700;font-size:36px;letter-spacing:-0.8px;color:var(--navy);margin-bottom:48px">Quote to delivery in 4 steps</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+      <div style="text-align:center">
+        <div style="width:56px;height:56px;background:var(--rust-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px">📝</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:6px">1. Get Quote</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">Enter route &amp; vehicle details for instant accurate pricing</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:56px;height:56px;background:#e8f5ee;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px">💳</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:6px">2. Pay Deposit</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">Secure your spot with just 15% deposit. Balance due on delivery</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:56px;height:56px;background:#eff6ff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px">🚚</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:6px">3. We Pick Up</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">Driver arrives at scheduled time. Vehicle inspected &amp; documented</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:56px;height:56px;background:#fef3c7;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px">🏠</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:6px">4. Delivered</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">Vehicle delivered to door. Inspect before final payment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Popup -->
+<div class="video-overlay" id="videoOverlay" onclick="hideVideo(event)">
+  <div class="video-modal" onclick="event.stopPropagation()">
+    <div class="video-header">
+      <div class="video-header-title">How AutoHaul Pro Works — 2 min overview</div>
+      <button class="video-close" onclick="hideVideo()">×</button>
+    </div>
+    <div class="video-placeholder">
+      <div class="video-play">▶</div>
+      <div class="video-play-label">Demo video would play here</div>
+    </div>
+    <div class="video-footer">
+      <button class="btn btn-secondary" onclick="hideVideo()" style="flex:0;padding:0 20px;height:40px;font-size:13px">Close</button>
+      <a href="#quote" class="btn btn-primary" onclick="hideVideo()" style="height:40px;font-size:13px">Get My Quote →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Auto<span>Haul</span> Pro</div>
+        <div class="footer-desc">The most trusted vehicle transport platform in America. Licensed, bonded, and fully insured coast to coast.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a href="#">Open Transport</a>
+          <a href="#">Enclosed Shipping</a>
+          <a href="#">Expedited Service</a>
+          <a href="#">Motorcycle Shipping</a>
+          <a href="#">RV Transport</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Carrier Network</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Blog</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="#">Track My Order</a>
+          <a href="#">FAQ</a>
+          <a href="#">File a Claim</a>
+          <a href="#">Contact Us</a>
+          <a href="#">1-800-555-0192</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 AutoHaul Pro. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Carrier Agreement</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// State
+const state = {
+  options: { nonRunning:false, enclosed:false, expedited:false, topLoad:false, liftGate:false },
+  discount: 'none',
+  quoteData: null,
+  showBooking: false,
+  manualOpen: false
+};
+
+const PRICES = {
+  vehicleMultipliers: { sedan:1.0, suv:1.12, truck:1.18, van:1.15, sport:1.25, luxury:1.55, motorcycle:0.65, rv:2.1 },
+  addons: { nonRunning:175, enclosed:320, expedited:220, topLoad:85, liftGate:120 },
+  discounts: { military:0.07, senior:0.05, student:0.05, multicar:0.10, returning:0.08, firstresponder:0.06, none:0 }
+};
+
+// Reviews
+const REVIEWS = [
+  { stars:5, text:'"Shipped my BMW from California to Florida. The enclosed transport was worth every penny — car arrived flawless. Will never use anyone else."', author:'— Marcus T., Miami FL' },
+  { stars:5, text:'"Military discount made this affordable and the team handled everything. My truck was delivered 2 days early. Absolutely recommend."', author:'— Sgt. Dana R., Fort Hood TX' },
+  { stars:5, text:'"As a student moving cross-country, I was worried about cost. The student discount + the quote tool made it so easy. Zero stress."', author:'— Priya K., Chicago IL' },
+  { stars:5, text:'"Fourth time using AutoHaul. The returning customer discount is real and the service keeps getting better. Track record speaks for itself."', author:'— James W., Phoenix AZ' }
+];
+let currentReview = 0;
+
+function initReviews() {
+  const nav = document.getElementById('reviewNav');
+  REVIEWS.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'review-dot' + (i===0?' active':'');
+    dot.onclick = () => setReview(i);
+    nav.appendChild(dot);
+  });
+  setInterval(() => setReview((currentReview+1) % REVIEWS.length), 4500);
+}
+function setReview(i) {
+  currentReview = i;
+  document.getElementById('reviewText').textContent = REVIEWS[i].text;
+  document.getElementById('reviewAuthor').textContent = REVIEWS[i].author;
+  document.querySelectorAll('.review-dot').forEach((d,j) => d.classList.toggle('active', j===i));
+}
+
+// Toggle options
+function toggleOption(key) {
+  state.options[key] = !state.options[key];
+  document.getElementById('tog-'+key).classList.toggle('on', state.options[key]);
+  document.getElementById('sw-'+key).classList.toggle('on', state.options[key]);
+  calcQuote();
+}
+
+// Set discount
+function setDiscount(key, el) {
+  state.discount = key;
+  document.querySelectorAll('.disc-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  calcQuote();
+}
+
+// Route change
+function onRouteChange() {
+  const from = document.getElementById('zipFrom').value;
+  const to = document.getElementById('zipTo').value;
+  const routes = {
+    '9': { city:'Los Angeles, CA', state:'CA' },
+    '1': { city:'New York, NY', state:'NY' },
+    '3': { city:'Atlanta, GA', state:'GA' },
+    '6': { city:'Chicago, IL', state:'IL' },
+    '7': { city:'Dallas, TX', state:'TX' },
+    '8': { city:'Seattle, WA', state:'WA' },
+    '4': { city:'Houston, TX', state:'TX' },
+    '2': { city:'Boston, MA', state:'MA' },
+    '5': { city:'Phoenix, AZ', state:'AZ' }
+  };
+  const getCity = (zip) => {
+    const r = routes[zip.charAt(0)] || { city:'Your City', state:'--' };
+    return r.city;
+  };
+  if (from.length >= 1 && to.length >= 1) {
+    const fromCity = getCity(from);
+    const toCity = getCity(to);
+    const miles = Math.floor(800 + Math.random() * 2000);
+    document.getElementById('route-info').innerHTML = `📍 Estimated route: <strong>${fromCity} → ${toCity}</strong> · ~${miles.toLocaleString()} miles`;
+  }
+  if (from.length >= 5 && to.length >= 5) calcQuote();
+}
+
+// Calculate quote
+function calcQuote() {
+  const type = document.getElementById('vehType').value;
+  const mult = PRICES.vehicleMultipliers[type] || 1;
+  const baseRate = 695;
+  let base = Math.round(baseRate * mult);
+
+  let addons = 0;
+  const addRows = [];
+  Object.entries(state.options).forEach(([k,v]) => {
+    if (v && PRICES.addons[k]) {
+      addons += PRICES.addons[k];
+      const labels = { nonRunning:'Non-running surcharge', enclosed:'Enclosed transport', expedited:'Expedited shipping', topLoad:'Top-load placement', liftGate:'Lift gate service' };
+      addRows.push({ label: labels[k], amt: PRICES.addons[k] });
+    }
+  });
+
+  const subtotal = base + addons;
+  const discPct = PRICES.discounts[state.discount] || 0;
+  const discAmt = Math.round(subtotal * discPct);
+  const total = subtotal - discAmt;
+  const deposit = Math.round(total * 0.15);
+  const balance = total - deposit;
+  const eta = state.options.expedited ? '2–4 business days' : '7–12 business days';
+  const qid = 'QT-' + Math.floor(10000 + Math.random()*90000);
+  const valid = new Date(Date.now() + 48*3600*1000).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+  state.quoteData = { base, addons, addRows, subtotal, discAmt, discPct, total, deposit, balance, eta, qid, valid };
+
+  let addonHTML = addRows.map(r => `<div class="qb-row"><span class="qb-label">${r.label}</span><span class="qb-val orange">+$${r.amt}</span></div>`).join('');
+  let discHTML = discAmt > 0 ? `<div class="qb-row"><span class="qb-label">${state.discount.charAt(0).toUpperCase()+state.discount.slice(1)} discount (${Math.round(discPct*100)}%)</span><span class="qb-val green">−$${discAmt}</span></div>` : '';
+  let savingsHTML = discAmt > 0 ? `<div class="savings-pill">✓ Saving $${discAmt} with discount</div>` : '';
+
+  document.getElementById('quoteOutput').innerHTML = `
+    <div class="quote-box">
+      <div class="qb-row"><span class="qb-label">Base rate (${type})</span><span class="qb-val">$${base.toLocaleString()}</span></div>
+      ${addonHTML}
+      ${discHTML}
+      <hr class="qb-divider"/>
+      <div class="qb-total-row">
+        <div>
+          <div class="qb-total-label">Estimated Total</div>
+          <div class="qb-eta">📅 ETA: ${eta}</div>
+          ${savingsHTML}
+        </div>
+        <div style="text-align:right">
+          <div class="qb-total-price">$${total.toLocaleString()}</div>
+        </div>
+      </div>
+      <div class="deposit-info">
+        <div class="dep-item">
+          <div class="dep-num">$${deposit.toLocaleString()}</div>
+          <div class="dep-label">Deposit Due Now (15%)</div>
+        </div>
+        <div class="dep-item">
+          <div class="dep-num">$${balance.toLocaleString()}</div>
+          <div class="dep-label">Balance Due on Delivery</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+        <div class="valid-tag">⏱ Quote valid until ${valid}</div>
+        <div class="quote-id">${qid}</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('actionBtns').style.display = 'flex';
+  document.getElementById('bookingSection').style.display = 'none';
+  document.getElementById('confirmOutput').innerHTML = '';
+  document.getElementById('st3').classList.add('done');
+  document.getElementById('st4').classList.add('active');
+}
+
+function showBooking() {
+  document.getElementById('bookingSection').style.display = 'block';
+  document.getElementById('actionBtns').style.display = 'none';
+  document.getElementById('bookingSection').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function closeBooking() {
+  document.getElementById('bookingSection').style.display = 'none';
+  document.getElementById('actionBtns').style.display = 'flex';
+}
+
+async function submitBooking() {
+  const name = document.getElementById('custName').value.trim();
+  const email = document.getElementById('custEmail').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const date = document.getElementById('pickupDate').value.trim();
+
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+
+  const btn = document.getElementById('bookBtn');
+  const spin = document.getElementById('bookSpin');
+  const txt = document.getElementById('bookBtnText');
+  btn.disabled = true;
+  spin.style.display = 'block';
+  txt.textContent = 'Processing...';
+
+  try {
+    const res = await fetch('/api/book', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        customer: { name, email, phone, pickupDate: date },
+        vehicle: {
+          year: document.getElementById('vehYear').value,
+          make: document.getElementById('vehMake').value,
+          model: document.getElementById('vehModel').value,
+          type: document.getElementById('vehType').value
+        },
+        quote: state.quoteData
+      })
+    });
+    const data = await res.json();
+
+    document.getElementById('bookingSection').style.display = 'none';
+    document.getElementById('quoteOutput').innerHTML = '';
+    document.getElementById('actionBtns').style.display = 'none';
+    document.getElementById('manualSection').style.display = 'none';
+
+    document.getElementById('confirmOutput').innerHTML = `
+      <div class="confirm-card">
+        <div class="confirm-ring">✓</div>
+        <div class="confirm-title">Booking Confirmed!</div>
+        <div class="confirm-sub">Thank you, ${name}! Your vehicle shipping order is submitted.</div>
+        <div class="order-id-box">${data.orderId}</div>
+        <div class="next-steps">
+          <div style="font-weight:600;font-size:13px;color:var(--navy);margin-bottom:8px">What happens next:</div>
+          ${data.nextSteps.map((s,i) => `<div class="next-step"><div class="next-step-num">${i+1}</div><div>${s}</div></div>`).join('')}
+        </div>
+        <a href="${data.depositLink}" target="_blank" class="pay-btn">💳 Pay $${state.quoteData.deposit.toLocaleString()} Deposit Now →</a>
+        <div style="font-size:12px;color:var(--muted);margin-top:10px">Confirmation sent to <strong>${email}</strong></div>
+      </div>
+    `;
+    document.getElementById('st1').classList.add('done');
+    document.getElementById('st2').classList.add('done');
+    document.getElementById('st3').classList.add('done');
+    document.getElementById('st4').classList.add('done');
+  } catch(e) {
+    alert('Something went wrong. Please try again.');
+    btn.disabled = false;
+    spin.style.display = 'none';
+    txt.textContent = 'Confirm Booking →';
+  }
+}
+
+function toggleManual(forceOpen) {
+  state.manualOpen = forceOpen !== undefined ? forceOpen : !state.manualOpen;
+  document.getElementById('manualForm').style.display = state.manualOpen ? 'block' : 'none';
+  document.getElementById('manualArrow').textContent = state.manualOpen ? '↑' : '↓';
+}
+
+function showManual() {
+  toggleManual(true);
+  document.getElementById('manualSection').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+async function submitManual() {
+  const name = document.getElementById('mName').value.trim();
+  const email = document.getElementById('mEmail').value.trim();
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+
+  const spin = document.getElementById('mSpin');
+  const txt = document.getElementById('mBtnText');
+  spin.style.display = 'block';
+  txt.textContent = 'Submitting...';
+
+  try {
+    const res = await fetch('/api/manual-quote', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name, email,
+        phone: document.getElementById('mPhone').value,
+        notes: document.getElementById('mNotes').value,
+        vehicle: {
+          year: document.getElementById('vehYear').value,
+          make: document.getElementById('vehMake').value,
+          model: document.getElementById('vehModel').value,
+          type: document.getElementById('vehType').value
+        },
+        route: {
+          from: document.getElementById('zipFrom').value,
+          to: document.getElementById('zipTo').value
+        }
+      })
+    });
+    const data = await res.json();
+    document.getElementById('manualForm').style.display = 'none';
+    document.getElementById('manualConfirm').style.display = 'block';
+    document.getElementById('manualConfirm').innerHTML = `
+      <div class="manual-confirm">
+        <div class="manual-confirm-title">✓ Request Submitted!</div>
+        <div class="manual-confirm-sub">A specialist will contact <strong>${email}</strong> within 4 hours</div>
+        <div class="manual-id">${data.requestId}</div>
+      </div>
+    `;
+  } catch(e) {
+    alert('Error submitting. Please try again.');
+    spin.style.display = 'none';
+    txt.textContent = 'Submit for Review →';
+  }
+}
+
+function showVideo() { document.getElementById('videoOverlay').classList.add('show'); }
+function hideVideo(e) {
+  if (!e || e.target === document.getElementById('videoOverlay')) {
+    document.getElementById('videoOverlay').classList.remove('show');
+  }
+}
+
+// Page load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('pageLoader').classList.add('done');
+    setTimeout(() => document.getElementById('pageLoader').remove(), 600);
+  }, 1400);
+  initReviews();
+  calcQuote();
+});
+</script>
+</body>
+</html>
